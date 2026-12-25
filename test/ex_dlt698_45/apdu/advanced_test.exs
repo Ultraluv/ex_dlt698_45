@@ -71,7 +71,7 @@ defmodule ExDlt69845.APDU.AdvancedTest do
     assert {:ok, req} =
              Proxy.encode_get_list_request(1, 30, [%{tsa: tsa, timeout: 5, oads: [oad]}])
 
-    assert <<0x09, 1, 1, 0, 30, 1, 6, ^tsa::binary, 0, 5, 1, ^oad::binary, 0>> = req
+    assert req == <<0x09, 1, 1, 0, 30, 1, 6, tsa::binary, 0, 5, 1, oad::binary, 0>>
 
     resp = <<0x89, 1, 1, 1, 6, tsa::binary, 1, oad::binary, 1, 17, 99, 0, 0>>
 
@@ -89,8 +89,8 @@ defmodule ExDlt69845.APDU.AdvancedTest do
                <<0x68, 0x16>>
              )
 
-    assert <<0x09, 7, 2, ^port_oad::binary, 6, 2, 8, 1, 0, 0, 5, 0, 200, 2, 0x68, 0x16, 0>> =
-             trans_req
+    assert trans_req ==
+             <<0x09, 7, 2, port_oad::binary, 6, 2, 8, 1, 0, 0, 5, 0, 200, 2, 0x68, 0x16, 0>>
 
     trans_resp = <<0x89, 7, 2, port_oad::binary, 1, 3, 1, 2, 3, 0, 0>>
 
@@ -104,7 +104,7 @@ defmodule ExDlt69845.APDU.AdvancedTest do
     omd = Base.decode16!("00100100")
 
     assert {:ok, set_req} = Set.encode_then_get_request(4, [{oad1, {:unsigned, 1}, oad2, 2}])
-    assert <<0x06, 3, 4, 1, ^oad1::binary, 17, 1, ^oad2::binary, 2, 0>> = set_req
+    assert set_req == <<0x06, 3, 4, 1, oad1::binary, 17, 1, oad2::binary, 2, 0>>
 
     set_resp = <<0x86, 3, 4, 1, oad1::binary, 0, oad2::binary, 1, 17, 1, 0, 0>>
 
@@ -113,7 +113,7 @@ defmodule ExDlt69845.APDU.AdvancedTest do
               %{follow_report: nil, time_tag: nil}}
 
     assert {:ok, act_req} = Action.encode_then_get_request(5, [{omd, nil, oad2, 1}])
-    assert <<0x07, 3, 5, 1, ^omd::binary, 0, ^oad2::binary, 1, 0>> = act_req
+    assert act_req == <<0x07, 3, 5, 1, omd::binary, 0, oad2::binary, 1, 0>>
 
     act_resp = <<0x87, 3, 5, 1, omd::binary, 0, 0, oad2::binary, 1, 17, 7, 0, 0>>
 

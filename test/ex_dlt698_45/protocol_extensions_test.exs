@@ -151,9 +151,9 @@ defmodule ExDlt69845.ProtocolExtensionsTest do
     stg_resp =
       <<0x89, 4, 1, 1, 6, @tsa::binary, 1, @oad1::binary, 0, @oad2::binary, 1, 17, 9, 0, 0>>
 
-    assert {:ok,
-            {:proxy_set_then_get_list,
-             [{@tsa, [{@oad1, {:dar, 0}, @oad2, {:data, {:unsigned, 9}}}]}]}, _} =
+    expected_stg = [{@tsa, [{@oad1, {:dar, 0}, @oad2, {:data, {:unsigned, 9}}}]}]
+
+    assert {:ok, {:proxy_set_then_get_list, ^expected_stg}, _} =
              Proxy.set_then_get_list_response(stg_resp, 1)
 
     assert {:error, :invalid_proxy_response} =
@@ -208,9 +208,9 @@ defmodule ExDlt69845.ProtocolExtensionsTest do
     atg_resp =
       <<0x89, 6, 1, 1, 6, @tsa::binary, 1, @omd1::binary, 0, 0, @oad1::binary, 1, 17, 6, 0, 0>>
 
-    assert {:ok,
-            {:proxy_action_then_get_list,
-             [{@tsa, [{@omd1, {:action, 0, nil}, @oad1, {:data, {:unsigned, 6}}}]}]}, _} =
+    expected_atg = [{@tsa, [{@omd1, {:action, 0, nil}, @oad1, {:data, {:unsigned, 6}}}]}]
+
+    assert {:ok, {:proxy_action_then_get_list, ^expected_atg}, _} =
              Proxy.action_then_get_list_response(atg_resp, 1)
 
     assert {:error, :invalid_proxy_response} =

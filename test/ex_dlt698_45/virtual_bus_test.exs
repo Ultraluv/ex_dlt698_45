@@ -39,7 +39,7 @@ defmodule ExDlt69845.VirtualBusTest do
     assert {:ok, {:data, {:long_unsigned, 5000}}, client} = Client.get(client, oad, 2_000)
     Client.close(client)
 
-    assert <<5, 1, 1, ^oad::binary, 0>> = Task.await(meter)
+    assert Task.await(meter) == <<5, 1, 1, oad::binary, 0>>
     Process.sleep(10)
     assert VirtualBus.peers(bus) == []
   end

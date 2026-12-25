@@ -583,7 +583,8 @@ defmodule ExDlt69845.APDU.Proxy do
   defp decode_action_then_get_entries(rest, 0, acc), do: {:ok, Enum.reverse(acc), rest}
 
   defp decode_action_then_get_entries(<<omd::binary-size(4), dar, rest::binary>>, count, acc) do
-    with {:ok, opt_data, <<read_oad::binary-size(4), tail::binary>>} <- decode_optional_data(rest),
+    with {:ok, opt_data, after_opt} <- decode_optional_data(rest),
+         <<read_oad::binary-size(4), tail::binary>> <- after_opt,
          {:ok, get_res, tail} <- APDU.decode_get_result(tail, :invalid_proxy_response) do
       entry = {omd, {:action, dar, opt_data}, read_oad, get_res}
       decode_action_then_get_entries(tail, count - 1, [entry | acc])

@@ -109,7 +109,7 @@ defmodule ExDlt69845.APDU.RecordTest do
     assert {:ok, list_req} =
              Get.encode_record_list_request(1, [{oad, {:selector9, 1}, [{:oad, col}]}])
 
-    assert <<5, 4, 1, 1, ^oad::binary, 9, 1, 1, 0, ^col::binary, 0>> = list_req
+    assert list_req == <<5, 4, 1, 1, oad::binary, 9, 1, 1, 0, col::binary, 0>>
 
     list_resp = <<0x85, 4, 1, 1, oad::binary, 1, 0, col::binary, 0, 3, 0, 0>>
 

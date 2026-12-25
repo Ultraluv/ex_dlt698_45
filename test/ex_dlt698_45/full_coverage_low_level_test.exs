@@ -149,7 +149,7 @@ defmodule ExDlt69845.FullCoverageLowLevelTest do
     assert {:ok, <<24, 1.5::float-64>>} = Data.encode({:float64, 1.5})
     assert {:ok, <<3, 0>>} = Data.encode(false)
     big = :binary.copy(<<0xAA>>, 130)
-    assert {:ok, <<9, 0x81, 130, ^big::binary>>} = Data.encode({:octet_string, big})
+    assert Data.encode({:octet_string, big}) == {:ok, <<9, 0x81, 130, big::binary>>}
 
     # VQDS missing trailing quality byte
     assert {:error, :invalid_data} = Data.decode(<<97, 0>>)
