@@ -1,0 +1,6 @@
+/_build/
+/deps/
+/cover/
+/doc/
+/priv/plts/
+/erl_crash.dump
